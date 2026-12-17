@@ -55,6 +55,7 @@ from mlpa.core.routers.health import health_router
 from mlpa.core.routers.mock import mock_router
 from mlpa.core.routers.play import play_router
 from mlpa.core.routers.user import user_router
+from mlpa.core.routers.widgets import widgets_router
 from mlpa.core.search import get_search
 from mlpa.core.services.services import app_attest_pg, litellm_pg, redis_service
 
@@ -156,6 +157,7 @@ app.include_router(play_router, prefix="/verify")
 app.include_router(guest_router, prefix="/verify")
 app.include_router(user_router, prefix="/user")
 app.include_router(filter_router)
+app.include_router(widgets_router)
 app.include_router(mock_router, prefix="/mock")
 customize_openapi(app, TAGS_METADATA)
 

@@ -871,6 +871,17 @@ class Env(BaseSettings):
     MLPA_GUEST_REFRESH_IDLE_SECONDS: int = 63072000
     MLPA_GUEST_TOKEN_SIGNING_SECRET: str = "mlpa-guest-dev-secret"
 
+    # Custom widget signing (POST /v1/widgets/sign) through Autograph. The
+    # signer must be a genericrsa signer in pss mode with hash sha256 and
+    # saltlength -1, used for nothing else, and the Hawk credentials must be
+    # authorized for that signer only. Firefox pins the signer's public key
+    # under its id. Unset means the endpoint answers 503. To rotate, ship the
+    # next signer's public key in Firefox first, then change the signer id.
+    MLPA_WIDGET_AUTOGRAPH_URL: str | None = None
+    MLPA_WIDGET_AUTOGRAPH_SIGNER: str | None = None
+    MLPA_WIDGET_AUTOGRAPH_HAWK_ID: str | None = None
+    MLPA_WIDGET_AUTOGRAPH_HAWK_KEY: str | None = None
+
     # Dev / experimentation auth (x-dev-authorization header)
     MLPA_EXPERIMENTATION_AUTHORIZATION_TOKEN: str = "secret-dev-token"
 
@@ -1465,6 +1476,6 @@ PLAY_VERIFY_RESPONSES: dict[int | str, dict[str, Any]] = {
     },
 }
 
-SENSITIVE_FIELDS_TO_SCRUB_FROM_SENTRY = ["messages", "items"]
+SENSITIVE_FIELDS_TO_SCRUB_FROM_SENTRY = ["messages", "items", "files"]
 
 SENSITIVE_HEADERS_TO_SCRUB_FROM_SENTRY = ["litellm-virtual-key"]

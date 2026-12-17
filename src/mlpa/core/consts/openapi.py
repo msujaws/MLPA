@@ -304,6 +304,10 @@ TAGS_METADATA = [
         "Use the attested key for subsequent requests to /v1/chat/completions with use-app-attest header.",
     },
     {
+        "name": "Widgets",
+        "description": "Signs custom widget packages for the FxA account that made them.",
+    },
+    {
         "name": "Play Integrity",
         "description": "Endpoints for verifying Play Integrity payloads.",
     },
